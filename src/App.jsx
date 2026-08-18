@@ -1,16 +1,8 @@
-import { Card, Carousel, Typography } from 'antd'
+import { Card, Typography } from 'antd'
+import ImageCarousel from './components/ImageCarousel/ImageCarousel'
 import styles from './App.module.css'
 
-const { Title, Paragraph } = Typography
-
-const slideClassNames = [
-  styles.slideOne,
-  styles.slideTwo,
-  styles.slideThree,
-  styles.slideFour,
-]
-
-const slides = ['Slide 1', 'Slide 2', 'Slide 3', 'Slide 4']
+const { Title, Paragraph, Text } = Typography
 
 function App() {
   return (
@@ -27,20 +19,14 @@ function App() {
       </header>
 
       <main className={styles.content}>
-        <Card className={styles.card} title="Carousel">
-          <Carousel autoplay>
-            {slides.map((slide, index) => (
-              <div key={slide}>
-                <div
-                  className={`${styles.slide} ${slideClassNames[index]}`}
-                  role="img"
-                  aria-label={slide}
-                >
-                  {slide}
-                </div>
-              </div>
-            ))}
-          </Carousel>
+        <Card className={styles.card} title="Carrousel d'images">
+          <Paragraph className={styles.cardDescription}>
+            <Text type="secondary">
+              Autoplay, flèches, dots, loop, swipe tactile, pause au survol — le tout
+              responsive et accessible.
+            </Text>
+          </Paragraph>
+          <ImageCarousel />
         </Card>
       </main>
     </div>
